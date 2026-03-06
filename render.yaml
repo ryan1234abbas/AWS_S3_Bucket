@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: localcloud
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python3 app_v2.py
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
