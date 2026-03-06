@@ -1,0 +1,46 @@
+{
+  "buckets": {},
+  "events": [
+    {
+      "time": "00:27:16",
+      "action": "DROP",
+      "detail": "bucket/important"
+    },
+    {
+      "time": "00:26:51",
+      "action": "GET",
+      "detail": "important/math134_hw9.pdf (preview)"
+    },
+    {
+      "time": "00:26:51",
+      "action": "GET",
+      "detail": "important/math134_hw9.pdf"
+    },
+    {
+      "time": "00:26:34",
+      "action": "TAG",
+      "detail": "important/math134_hw9.pdf \u2192 untagged"
+    },
+    {
+      "time": "00:26:34",
+      "action": "PUT",
+      "detail": "important/math134_hw9.pdf (451,731 bytes)"
+    },
+    {
+      "time": "00:26:27",
+      "action": "CREATE",
+      "detail": "bucket/important"
+    },
+    {
+      "time": "00:18:46",
+      "action": "PUT",
+      "detail": "important-files/Cover Letter.pdf (87913 bytes)"
+    },
+    {
+      "time": "00:18:31",
+      "action": "CREATE",
+      "detail": "bucket/important-files"
+    }
+  ],
+  "tags": {}
+}
