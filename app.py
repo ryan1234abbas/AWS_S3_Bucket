@@ -1,13 +1,3 @@
-"""
-LocalCloud v2 - AWS S3-Inspired Local Storage Dashboard
-Features: File Preview · Global Search · Presigned URLs · AI Auto-Tagging
-
-Run with: python3 app_v2.py
-Then open: http://localhost:8080
-
-Requires: ANTHROPIC_API_KEY env var for AI tagging (optional - everything else works without it)
-"""
-
 import os, json, time, shutil, hashlib, mimetypes, secrets, base64, threading
 from pathlib import Path
 from http.server import HTTPServer, BaseHTTPRequestHandler
@@ -18,7 +8,7 @@ STORAGE_ROOT = Path("./localcloud-storage")
 STORAGE_ROOT.mkdir(exist_ok=True)
 METADATA_FILE = STORAGE_ROOT / ".metadata.json"
 
-# ── Presigned link store (in-memory, like S3 presigned URLs) ─────────────────
+
 PRESIGNED = {}  # token -> {bucket, name, expires}
 
 def load_metadata():
@@ -56,7 +46,7 @@ def get_state():
                 state["buckets"][bdir.name] = objects
     return state
 
-# ── AI Tagging via Anthropic API ─────────────────────────────────────────────
+
 def ai_tag_file(bucket, fname, fpath):
     api_key = os.environ.get("ANTHROPIC_API_KEY", "")
     if not api_key:
@@ -98,7 +88,7 @@ def ai_tag_file(bucket, fname, fpath):
     except Exception as e:
         return [ext or "file"]
 
-# ── HTML ──────────────────────────────────────────────────────────────────────
+
 HTML = r"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -704,7 +694,7 @@ setInterval(refresh, 6000);
 </body>
 </html>"""
 
-# ── HTTP Handler ──────────────────────────────────────────────────────────────
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args): pass
 
@@ -914,28 +904,8 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    PORT = 8080
+    PORT = int(os.environ.get("PORT", 8080))
     has_ai = bool(os.environ.get("ANTHROPIC_API_KEY"))
-    print(f"""
-╔══════════════════════════════════════════════════════════╗
-║          LocalCloud v2 — Storage Dashboard               ║
-║       File Preview · Search · Presigned URLs · AI        ║
-╠══════════════════════════════════════════════════════════╣
-║  🌐  http://localhost:{PORT}                               ║
-║  📁  Storage: ./localcloud-storage/                      ║
-║  ✨  AI Tagging: {"✅ enabled (ANTHROPIC_API_KEY found)" if has_ai else "⚠️  set ANTHROPIC_API_KEY to enable"}
-╚══════════════════════════════════════════════════════════╝
-
-  New in v2:
-  👁  File preview  — images, PDFs, text, video, audio in-browser
-  🔍  Global search — search filenames + AI tags across all buckets
-  🔗  Presigned URLs — shareable expiring links (like S3 presigned)
-  ✨  AI auto-tagging — Claude analyzes every file you upload
-
-  Press Ctrl+C to stop
-""")
+    print(f"LocalCloud v2 starting on port {PORT} | AI tagging: {'enabled' if has_ai else 'disabled'}")
     server = HTTPServer(("", PORT), Handler)
-    try:
-        server.serve_forever()
-    except KeyboardInterrupt:
-        print("\n👋 LocalCloud stopped.")
+    server.serve_forever()
